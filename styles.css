@@ -1,0 +1,244 @@
+:root {
+  color-scheme: dark;
+  --bg: #10141f;
+  --surface: #17203a;
+  --surface-strong: #1f2b4a;
+  --text: #f5f8ff;
+  --muted: #9aa8c2;
+  --accent: #4f8cff;
+  --success: #3dd598;
+  --danger: #ff7d7d;
+  --border: rgba(255, 255, 255, 0.08);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(79, 140, 255, 0.18), transparent 35%),
+              radial-gradient(circle at bottom right, rgba(61, 213, 152, 0.16), transparent 28%),
+              var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.container {
+  width: min(100%, 980px);
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24);
+}
+
+header {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(14, 20, 35, 0.9);
+  padding: 26px;
+}
+
+.dropzone {
+  border: 2px dashed rgba(255,255,255,0.16);
+  border-radius: 20px;
+  padding: 38px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+  background: rgba(255,255,255,.02);
+}
+
+.dropzone.hovered {
+  border-color: var(--accent);
+  background: rgba(79,140,255,.09);
+}
+
+.dropzone h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  letter-spacing: -.02em;
+}
+
+.dropzone p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.actions {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.select-btn,
+.convert-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .98rem;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.select-btn {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+
+.convert-btn {
+  background: linear-gradient(135deg, #4f8cff, #3dd5a8);
+  color: #fff;
+  box-shadow: 0 16px 30px rgba(31, 82, 164, .18);
+}
+
+.convert-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.select-btn:hover,
+.convert-btn:hover {
+  transform: translateY(-1px);
+}
+
+.info {
+  display: grid;
+  gap: 12px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.info strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.status span {
+  word-break: break-all;
+}
+
+.preview {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.preview img {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 24px 44px rgba(0,0,0,.22);
+  object-fit: contain;
+  background: #0f1725;
+}
+
+.preview small {
+  color: var(--muted);
+}
+
+.download-list {
+  display: grid;
+  gap: 12px;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .18s ease, transform .18s ease;
+}
+
+.download-link:hover {
+  background: rgba(79,140,255,0.12);
+  transform: translateY(-1px);
+}
+
+.download-link span {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.7;
+}
+
+.copy {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+@media (max-width: 720px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dropzone {
+    padding: 26px 18px;
+  }
+}

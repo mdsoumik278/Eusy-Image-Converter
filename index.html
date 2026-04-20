@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eusy Image Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Eusy Image Converter</h1>
+      <p>Convert WebP, JPG, and JPEG images instantly to PNG, JPG, or JPEG. Drag & drop your file or choose it manually, then download your converted image in one click.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <h2>Drag & Drop Image Here</h2>
+          <p>Supported formats: webp, jpg, jpeg. Output types: png, jpg, jpeg.</p>
+        </div>
+
+        <div class="actions" style="margin-top: 18px;">
+          <button id="selectButton" class="select-btn" type="button">Select Image</button>
+          <button id="convertButton" class="convert-btn" type="button" disabled>Convert & Download</button>
+        </div>
+
+        <input id="fileInput" type="file" accept="image/webp,image/jpeg,image/jpg" style="display:none" />
+      </section>
+
+      <section class="card info">
+        <div class="status"><strong>Selected file:</strong><span id="fileName">No file selected</span></div>
+        <div class="status"><strong>File size:</strong><span id="fileSize">—</span></div>
+        <div class="status"><strong>Output type:</strong>
+          <select id="formatSelect" style="background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 10px 12px;">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPG</option>
+            <option value="image/jpeg">JPEG</option>
+          </select>
+        </div>
+        <div class="status"><strong>Status:</strong><span id="statusText">Waiting for image</span></div>
+        <p class="hint">Large files convert directly in your browser without sending data to a server.</p>
+      </section>
+
+      <section class="card preview" id="previewCard" style="display:none;">
+        <div>
+          <img id="previewImage" alt="Image preview" src="" />
+        </div>
+        <small id="previewInfo"></small>
+      </section>
+
+      <section class="card download-list" id="downloadSection" style="display:none;">
+        <a id="downloadLink" class="download-link" href="#" download="converted-image">
+          <span>Download converted image</span>
+          <strong id="downloadFormat">PNG</strong>
+        </a>
+      </section>
+    </div>
+  </div> 
+  <footer>
+  <div class="copy">
+      <p>&copy; 2024 Eusy Image Converter. All rights reserved. Developed by MD. ZUHAYER ANJUM SOUMIK</p>
+  </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
